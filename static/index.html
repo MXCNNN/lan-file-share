@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>局域网文件传输</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">&#8645;</div>
+      <div>
+        <h1>局域网文件传输</h1>
+        <p class="subtitle">上传文件到这里，另一台电脑打开同一地址即可下载</p>
+      </div>
+    </div>
+    <div class="access-info" id="access-info" hidden>
+      <span class="access-label">另一台电脑访问</span>
+      <button class="url-chip" id="lan-url" title="点击复制链接">--</button>
+      <button class="btn ghost small on-dark" id="copy-lan-url">复制</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="dropzone" id="dropzone" tabindex="0" aria-label="上传文件">
+      <input type="file" id="file-input" multiple hidden />
+      <div class="dz-icon">&#11014;</div>
+      <div class="dz-title">拖拽文件到这里，或 <span class="dz-link">点击选择文件</span></div>
+      <div class="dz-hint" id="dz-hint">支持多文件同时上传</div>
+    </section>
+
+    <section class="panel" id="uploads-panel" hidden>
+      <div class="panel-head">
+        <h2>上传任务</h2>
+        <button class="btn ghost small" id="clear-finished">清除已完成</button>
+      </div>
+      <div id="upload-list" class="upload-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>已上传文件 <span class="badge" id="file-count">0</span></h2>
+        <button class="btn ghost small" id="refresh-btn">刷新</button>
+      </div>
+      <div id="file-list" class="file-list"></div>
+      <div id="empty-state" class="empty">还没有文件，拖拽文件到上方区域即可上传。</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
